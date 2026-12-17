@@ -25,6 +25,12 @@ export function useSeoMetadata() {
   const leafLoaderData = useRouterState({
     select: (state) => state.matches.at(-1)?.loaderData,
   })
+  const isNotFound = useRouterState({
+    select: (state) =>
+      state.matches.some(
+        (match) => match._notFound || match.status === 'notFound',
+      ),
+  })
   const language = useUIStore((state) => state.language)
 
   useEffect(() => {
@@ -41,9 +47,19 @@ export function useSeoMetadata() {
             ? t('about.ai.title')
             : pathname.startsWith('/about')
               ? t('about.title')
-              : pathname.startsWith('/entities')
-                ? t('board.title')
-                : t('common.site_name')
+              : pathname.startsWith('/entities/new')
+                ? t('board.new_entity')
+                : /^\/entities\/[^/]+\/edit\/?$/.test(pathname)
+                  ? t('entity.detail.edit')
+                  : pathname.startsWith('/entities')
+                    ? t('board.title')
+                    : pathname.startsWith('/accessibility')
+                      ? t('legal.accessibility.title')
+                      : pathname.startsWith('/admin')
+                        ? t('admin.title')
+                        : isNotFound
+                          ? t('common.page_not_found')
+                          : t('common.site_name')
     const description = entity
       ? (getEntityDescription(entity) ??
         t('seo.entity_description', {
@@ -57,7 +73,9 @@ export function useSeoMetadata() {
             ? t('about.ai.intro')
             : pathname.startsWith('/about')
               ? t('seo.about_description')
-              : t('seo.description')
+              : pathname.startsWith('/accessibility')
+                ? t('legal.accessibility.description')
+                : t('seo.description')
 
     updateSeoMetadata({
       title:
@@ -71,5 +89,5 @@ export function useSeoMetadata() {
       pathname,
       entity,
     })
-  }, [language, leafLoaderData, pathname, t])
+  }, [isNotFound, language, leafLoaderData, pathname, t])
 }

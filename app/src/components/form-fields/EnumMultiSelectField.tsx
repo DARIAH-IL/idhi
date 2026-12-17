@@ -64,6 +64,7 @@ export function EnumMultiSelectField({
         <>
           <Combobox
             aria-labelledby={labelId}
+            aria-describedby={error ? `${labelId}-error` : undefined}
             selectionMode="multiple"
             defaultItems={items}
             value={field.state.value ?? []}
@@ -97,7 +98,7 @@ export function EnumMultiSelectField({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

@@ -56,18 +56,18 @@ function AppLayout() {
   }, [])
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-screen flex-col short:overflow-y-auto">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:ring-2 focus:ring-foreground"
       >
         {t('common.skip_to_content')}
       </a>
-      <header className="flex min-h-14 items-center justify-between gap-4 border-b px-6 py-2">
+      <header className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-6 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <Link to="/" className="flex min-w-0 items-center gap-3">
             <img src="/logo.png" alt="" className="h-7 w-auto" />
-            <span className="truncate text-sm font-semibold sm:text-base">
+            <span className="text-sm leading-tight font-semibold sm:text-base">
               {t('common.site_name')}
             </span>
           </Link>
@@ -132,12 +132,12 @@ function AppLayout() {
         </nav>
       </header>
       <Separator />
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      <div className="relative flex min-h-0 flex-1 flex-col short:flex-[1_0_auto]">
         <main
           id="main-content"
           tabIndex={-1}
           ref={mainRef}
-          className="flex-1 overflow-y-auto p-6 outline-none"
+          className="flex-1 overflow-y-auto p-6 outline-none short:overflow-visible"
         >
           <Outlet />
         </main>
@@ -159,6 +159,11 @@ function AppLayout() {
               <li>
                 <Link className="app-link" to="/terms-of-use">
                   {t('common.terms_of_use')}
+                </Link>
+              </li>
+              <li>
+                <Link className="app-link" to="/accessibility">
+                  {t('common.accessibility_declaration')}
                 </Link>
               </li>
             </ul>

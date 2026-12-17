@@ -1,9 +1,9 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import * as Sentry from '@sentry/react'
 
 import type { User } from '@/api/models'
 import { useStorageSync } from '@/hooks/useStorageSync'
+import { setSentryUser } from '#/lib/sentry.ts'
 import { userFromToken } from '#/lib/token.ts'
 
 interface AuthState {
@@ -20,13 +20,10 @@ const AUTH_STORAGE_KEY = 'idhi-auth'
 function sessionFromToken(token: string): PersistedAuthState {
   const user = userFromToken(token)
   if (user) {
-    Sentry.setUser({
-      id: user.id,
-      email: user.email,
-    })
+    void setSentryUser(user.id)
     return { token, user }
   } else {
-    Sentry.setUser(null)
+    void setSentryUser(null)
     return { token: null, user: null }
   }
 }
@@ -38,7 +35,7 @@ export const useAuthStore = create<AuthState>()(
       user: null,
       setToken: (token) => set(sessionFromToken(token)),
       logout: () => {
-        Sentry.setUser(null)
+        void setSentryUser(null)
         set({ token: null, user: null })
       },
     }),

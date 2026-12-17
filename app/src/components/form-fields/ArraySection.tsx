@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useFieldContext } from '@/components/forms/form-context'
 import { Button } from '@/components/ui/button'
@@ -23,6 +23,8 @@ export function ArraySection({ label, defaultItem, children }: Props) {
   >()
   const items = field.state.value ?? []
   const rowClass = useFieldRowClass()
+  const labelId = useId()
+  const addButtonId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
   const { getHandleProps, getRowProps } = useReorderableList(
     items.length,
@@ -35,9 +37,11 @@ export function ArraySection({ label, defaultItem, children }: Props) {
       ref={containerRef}
       data-remove-scope=""
       data-full-width=""
+      role="group"
+      aria-labelledby={labelId}
       className={cn('flex flex-col gap-2', rowClass)}
     >
-      <Label>{label}</Label>
+      <Label id={labelId}>{label}</Label>
       <div className="ms-3 flex flex-col gap-3">
         {items.map((_, index) => (
           <div
@@ -70,13 +74,15 @@ export function ArraySection({ label, defaultItem, children }: Props) {
           </div>
         ))}
         <Button
+          id={addButtonId}
+          aria-labelledby={`${addButtonId} ${labelId}`}
           variant="outline"
           size="sm"
           className="w-fit"
           data-add-button
           onPress={() => field.pushValue(defaultItem)}
         >
-          + {label}
+          + {t('entity.form.add_item')}
         </Button>
       </div>
     </div>

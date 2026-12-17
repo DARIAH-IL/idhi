@@ -29,6 +29,7 @@ export function StringArrayField({
   const { t } = useTranslation()
   const field = useFieldContext<string[] | null | undefined>()
   const items = field.state.value ?? []
+  const error = firstError(field.state.meta.errors)
   const rowClass = useFieldRowClass()
   const labelId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -45,7 +46,7 @@ export function StringArrayField({
       className={cn('flex flex-col gap-2', rowClass)}
     >
       <Label id={labelId}>{label}</Label>
-      <FieldError error={firstError(field.state.meta.errors)} />
+      <FieldError id={`${labelId}-error`} error={error} />
       <div className="flex flex-col gap-1.5">
         {items.map((item, index) => (
           <div
@@ -57,6 +58,8 @@ export function StringArrayField({
             <Input
               type={type}
               aria-labelledby={labelId}
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? `${labelId}-error` : undefined}
               dir={type === 'url' || type === 'email' ? 'ltr' : undefined}
               value={item}
               onChange={(event) =>
@@ -110,6 +113,8 @@ export function StringArrayField({
         variant="outline"
         size="sm"
         data-add-button
+        data-focus-invalid={error && items.length === 0 ? '' : undefined}
+        aria-describedby={error ? `${labelId}-error` : undefined}
         onPress={() => field.pushValue('')}
         className="w-fit"
       >

@@ -18,7 +18,7 @@ export function BooleanField({ label }: { label: React.ReactNode }) {
     >
       {({ isSelected }) => (
         <>
-          <span className="flex size-4 items-center justify-center rounded border">
+          <span className="flex size-4 items-center justify-center rounded border border-input">
             {isSelected ? '✓' : ''}
           </span>
           {label}

@@ -11,9 +11,11 @@ import { TimeAgoReverse } from '#/components/TimeAgo.tsx'
 import { isEntityReference } from '#/lib/entityReferences.ts'
 import type { EntityField } from '#/api/typedEntitySearch.ts'
 import type { FacetField } from '#/api/entityBoardSearch.ts'
+import { Focusable } from 'react-aria-components'
 import { Link } from '@tanstack/react-router'
 import { Badge } from '@/components/ui/badge'
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip'
+import { NewTabNotice } from '@/components/NewTabNotice'
+import { Tooltip, TooltipText, TooltipTrigger } from '@/components/ui/tooltip'
 
 function fieldSet(...fields: readonly EntityField[]): ReadonlySet<string> {
   return new Set<string>(fields)
@@ -39,36 +41,41 @@ const EMPTY_PLACEHOLDER = '—'
 
 function EnumPill({ field, value }: { field: string; value: string }) {
   const label = getEnumValueLabel(field, value)
-  const linkable = field === DH_ACTIVITIES_FIELD
+
+  if (field !== DH_ACTIVITIES_FIELD) {
+    return (
+      <TooltipText tooltip={value}>
+        <Badge variant="secondary" className="border-accent-foreground/25">
+          {label}
+        </Badge>
+      </TooltipText>
+    )
+  }
+
   return (
     <TooltipTrigger>
-      <Badge
-        variant="secondary"
-        className={
-          linkable
-            ? 'border-accent-foreground/25 hover:bg-accent-foreground/20'
-            : 'border-accent-foreground/25'
-        }
-        render={
-          linkable
-            ? (props) => (
-                <Link
-                  {...props}
-                  to="/entities"
-                  search={{
-                    facetFilters: {
-                      [DH_ACTIVITIES_FIELD]: { include: [value] },
-                    },
-                  }}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                />
-              )
-            : undefined
-        }
-      >
-        {label}
-      </Badge>
+      <Focusable>
+        <Badge
+          variant="secondary"
+          className="relative h-6 border-accent-foreground/25 hover:bg-accent-foreground/20"
+          render={(props) => (
+            <Link
+              {...props}
+              to="/entities"
+              search={{
+                facetFilters: {
+                  [DH_ACTIVITIES_FIELD]: { include: [value] },
+                },
+              }}
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          )}
+        >
+          {label}
+          <NewTabNotice />
+        </Badge>
+      </Focusable>
       <Tooltip>{value}</Tooltip>
     </TooltipTrigger>
   )
@@ -149,7 +156,7 @@ export function renderEntityValue(
       return EMPTY_PLACEHOLDER
     }
     return (
-      <div className="flex flex-col gap-4 rounded border p-2 text-xs">
+      <dl className="flex flex-col gap-4 rounded border p-2 text-xs">
         {entries
           .sort(([a], [b]) => orderOf(a) - orderOf(b))
           .map(([key, val]) => {
@@ -163,14 +170,14 @@ export function renderEntityValue(
                     : 'grid grid-cols-[6rem_1fr] gap-2 p-1 rounded hover:bg-foreground/5'
                 }
               >
-                <span className="font-medium text-muted-foreground">
+                <dt className="font-medium text-muted-foreground">
                   {entityClass ? (
                     <EntityFieldLabel entityClass={entityClass} field={key} />
                   ) : (
                     key
                   )}
-                </span>
-                <span className={refValue ? 'ms-4 m-2 ' : 'min-w-0'}>
+                </dt>
+                <dd className={refValue ? 'ms-4 m-2 ' : 'min-w-0'}>
                   {renderEntityValue(
                     val,
                     entityClass
@@ -179,11 +186,11 @@ export function renderEntityValue(
                     key,
                     entityClass ? getFieldTermUri(entityClass, key) : undefined,
                   )}
-                </span>
+                </dd>
               </div>
             )
           })}
-      </div>
+      </dl>
     )
   }
   if (isEntityReference(v)) {

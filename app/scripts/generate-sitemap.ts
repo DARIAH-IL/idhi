@@ -18,6 +18,7 @@ const staticPaths: StaticPath[] = [
   '/about/ai',
   '/privacy-policy',
   '/terms-of-use',
+  '/accessibility',
 ]
 
 function localizedUrl(path: string, language: string): string {

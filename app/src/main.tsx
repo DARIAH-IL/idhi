@@ -13,7 +13,7 @@ import { useAuthLinkQueryParams } from '@/hooks/useAuthLinkQueryParams'
 import { useSessionVerification } from '@/hooks/useSessionVerification'
 import { getRouter } from './router'
 
-import * as Sentry from '@sentry/react'
+import { initSentry } from '@/lib/sentry'
 
 const reactAriaLocales = {
   en: 'en-GB',
@@ -33,16 +33,7 @@ function redirectToCanonicalHost() {
 }
 
 function startApp() {
-  Sentry.init({
-    dsn: import.meta.env.VITE_SENTRY_DSN,
-    enabled: import.meta.env.VITE_SENTRY_DISABLED !== 'true',
-    dataCollection: {},
-    integrations: [Sentry.browserTracingIntegration()],
-    tracesSampleRate: 1.0,
-    tracePropagationTargets: [
-      import.meta.env['VITE_SERVER_URL'] ?? 'http://localhost:8787',
-    ],
-  })
+  initSentry()
 
   const router = getRouter()
 

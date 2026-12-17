@@ -41,6 +41,7 @@ export function EnumSelectField({ label, options, required = false }: Props) {
         <>
           <Combobox
             aria-labelledby={labelId}
+            aria-describedby={error ? `${labelId}-error` : undefined}
             defaultItems={items}
             value={field.state.value ?? null}
             onChange={(key) =>
@@ -66,7 +67,7 @@ export function EnumSelectField({ label, options, required = false }: Props) {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

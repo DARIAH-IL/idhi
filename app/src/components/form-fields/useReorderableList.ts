@@ -27,6 +27,8 @@ export function useReorderableList(
 
   function getHandleProps(index: number) {
     return {
+      position: index + 1,
+      total: itemCount,
       draggable: true,
       'data-drag-handle': true,
       onDragStart: (event: DragEvent) => {

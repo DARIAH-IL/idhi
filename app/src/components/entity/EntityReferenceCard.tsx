@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { Focusable } from 'react-aria-components'
 import { useQuery } from '@tanstack/react-query'
@@ -34,6 +35,7 @@ export function EntityReferenceCard({
   titleLinkOnly?: boolean
 }) {
   const { t } = useTranslation()
+  const [isTooltipOpen, setIsTooltipOpen] = useState(false)
   const references = useEntityReferences()
   const isBatchRequested =
     providedEntity === undefined &&
@@ -81,10 +83,46 @@ export function EntityReferenceCard({
   const displayNameLanguage = getEntityDisplayNameLanguage(data)
   const term = getEntityTermUri(data.type)
 
-  const card = (
+  const titleLink = (
+    <Link
+      to="/entities/$entityId"
+      params={{ entityId: encodeURIComponent(entityId) }}
+      lang={displayNameLanguage}
+      dir={langStringDir(displayNameLanguage)}
+      className="inline-block text-sm leading-6 font-semibold hover:underline"
+    >
+      {getEntityDisplayName(data)}
+    </Link>
+  )
+  const title = description ? (
+    <TooltipTrigger
+      trigger="focus"
+      isOpen={isTooltipOpen}
+      onOpenChange={setIsTooltipOpen}
+    >
+      <Focusable>{titleLink}</Focusable>
+      <Tooltip className="flex-col items-start gap-0.5">
+        <span
+          lang={descriptionLanguage}
+          dir={langStringDir(descriptionLanguage)}
+          className="block text-start"
+        >
+          {description}
+        </span>
+        {term && (
+          <span className="font-mono text-[0.625rem] opacity-70">{term}</span>
+        )}
+      </Tooltip>
+    </TooltipTrigger>
+  ) : (
+    titleLink
+  )
+
+  return (
     <Card
-      role="button"
       size="sm"
+      onMouseEnter={() => setIsTooltipOpen(true)}
+      onMouseLeave={() => setIsTooltipOpen(false)}
       className={cn(
         'relative bg-muted/20 hover:bg-accent-foreground/10',
         className,
@@ -110,15 +148,7 @@ export function EntityReferenceCard({
           <div className="flex min-w-0 flex-col gap-0.5">
             <EntityNameIdentifiers entity={data} className="relative">
               <span className="flex items-center gap-1.5">
-                <Link
-                  to="/entities/$entityId"
-                  params={{ entityId: encodeURIComponent(entityId) }}
-                  lang={displayNameLanguage}
-                  dir={langStringDir(displayNameLanguage)}
-                  className="text-sm font-semibold hover:underline"
-                >
-                  {getEntityDisplayName(data)}
-                </Link>
+                {title}
                 <DraftBadge isDraft={data.isDraft} />
               </span>
             </EntityNameIdentifiers>
@@ -130,27 +160,5 @@ export function EntityReferenceCard({
         </div>
       </CardContent>
     </Card>
-  )
-
-  if (!description) {
-    return card
-  }
-
-  return (
-    <TooltipTrigger>
-      <Focusable>{card}</Focusable>
-      <Tooltip className="flex-col items-start gap-0.5">
-        <span
-          lang={descriptionLanguage}
-          dir={langStringDir(descriptionLanguage)}
-          className="block text-start"
-        >
-          {description}
-        </span>
-        {term && (
-          <span className="font-mono text-[0.625rem] opacity-70">{term}</span>
-        )}
-      </Tooltip>
-    </TooltipTrigger>
   )
 }

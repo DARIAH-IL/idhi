@@ -111,7 +111,7 @@ function EntityDetailPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-col gap-4">
-      <div className="sticky top-0 z-10 -mx-6 bg-background before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-background before:content-['']">
+      <div className="sticky top-0 z-10 -mx-6 bg-background short:static before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-background before:content-['']">
         <div className="flex items-center gap-3 px-6">
           <EntityImage
             image={entity.image}

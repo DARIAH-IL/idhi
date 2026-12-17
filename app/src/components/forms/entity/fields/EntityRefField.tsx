@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { EntityType } from '#/lib/entity.ts'
 import { Button } from '#/components/ui/button.tsx'
@@ -33,10 +33,12 @@ export function EntityRefField({
   const value = field.state.value ?? ''
   const error = firstError(field.state.meta.errors)
   const rowClass = useFieldRowClass()
+  const labelId = useId()
+  const describedBy = error ? `${labelId}-error` : undefined
 
   return (
     <div className={cn('flex flex-col gap-1', rowClass)}>
-      <Label>
+      <Label id={labelId}>
         {label}
         {required && (
           <span aria-hidden="true" className="text-destructive">
@@ -50,6 +52,8 @@ export function EntityRefField({
         entityTypes={entityTypes}
         invalid={Boolean(error)}
         required={required}
+        labelledBy={labelId}
+        describedBy={describedBy}
       />
       {allowExternalUrl && (
         <Input
@@ -63,6 +67,8 @@ export function EntityRefField({
               field.handleChange(value.trim())
             }
           }}
+          aria-labelledby={labelId}
+          aria-describedby={describedBy}
           aria-invalid={Boolean(error)}
         />
       )}
@@ -76,7 +82,7 @@ export function EntityRefField({
           {t('entity.form.clear_selection')}
         </Button>
       )}
-      <FieldError error={error} />
+      <FieldError id={`${labelId}-error`} error={error} />
     </div>
   )
 }
@@ -93,12 +99,15 @@ export function EntityRefArrayField({
   const { t } = useTranslation()
   const field = useFieldContext<string[] | null | undefined>()
   const values = field.state.value ?? []
+  const error = firstError(field.state.meta.errors)
+  const rowClass = useFieldRowClass()
+  const labelId = useId()
+  const containerRef = useRef<HTMLDivElement>(null)
   const { getHandleProps, getRowProps } = useReorderableList(
     values.length,
     field.moveValue,
+    containerRef,
   )
-  const rowClass = useFieldRowClass()
-  const containerRef = useRef<HTMLDivElement>(null)
 
   return (
     <div
@@ -106,15 +115,15 @@ export function EntityRefArrayField({
       data-remove-scope=""
       className={cn('flex flex-col gap-2', rowClass)}
     >
-      <Label>{label}</Label>
-      <FieldError error={firstError(field.state.meta.errors)} />
+      <Label id={labelId}>{label}</Label>
+      <FieldError id={`${labelId}-error`} error={error} />
       {values.map((id, index) => (
         <div
-          key={id}
+          key={index}
           className="flex items-start gap-2"
           {...getRowProps(index)}
         >
-          <DragHandle {...getHandleProps(index)} className="mt-1.5" />
+          <DragHandle {...getHandleProps(index)} className="mt-0.5" />
           <div className="min-w-0 flex-1">
             <EntityReferenceCard entityId={id} titleLinkOnly />
           </div>
@@ -140,6 +149,9 @@ export function EntityRefArrayField({
           }
         }}
         entityTypes={entityTypes}
+        invalid={Boolean(error)}
+        labelledBy={labelId}
+        describedBy={error ? `${labelId}-error` : undefined}
       />
     </div>
   )

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import {
-  Focusable,
+  Button as ButtonPrimitive,
   OverlayArrow,
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
@@ -8,50 +8,45 @@ import {
 
 import { cn } from '@/lib/utils'
 
-const INTERACTIVE_SELECTOR =
-  'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-
 function TooltipTrigger({
   delay = 0,
-  children,
   ...props
 }: React.ComponentProps<typeof TooltipTriggerPrimitive>) {
-  const [trigger, tooltip] = React.Children.toArray(children)
-  const ref = React.useRef<HTMLSpanElement>(null)
-  const [mode, setMode] = React.useState<
-    'initial' | 'focusable' | 'interactive'
-  >('initial')
-
-  React.useLayoutEffect(() => {
-    if (!ref.current?.isConnected) {
-      return
-    }
-    setMode(
-      ref.current.querySelector(INTERACTIVE_SELECTOR)
-        ? 'interactive'
-        : 'focusable',
-    )
-  }, [])
-
   return (
     <TooltipTriggerPrimitive
       data-slot="tooltip-trigger"
       delay={delay}
       {...props}
+    />
+  )
+}
+
+function TooltipText({
+  tooltip,
+  tooltipClassName,
+  children,
+}: {
+  tooltip: React.ReactNode
+  tooltipClassName?: string
+  children: React.ReactNode
+}) {
+  const [isOpen, setIsOpen] = React.useState(false)
+
+  return (
+    <TooltipTrigger
+      isOpen={isOpen}
+      onOpenChange={setIsOpen}
+      shouldCloseOnPress={false}
     >
-      {mode === 'interactive' ? (
-        trigger
-      ) : mode === 'focusable' ? (
-        <Focusable>
-          <span ref={ref} role="button">
-            {trigger}
-          </span>
-        </Focusable>
-      ) : (
-        <span ref={ref}>{trigger}</span>
-      )}
-      {tooltip}
-    </TooltipTriggerPrimitive>
+      <ButtonPrimitive
+        slot={null}
+        onPress={() => setIsOpen(true)}
+        className="-my-1 min-h-6 cursor-help rounded-sm text-start outline-none data-focus-visible:ring-2 data-focus-visible:ring-ring/70"
+      >
+        {children}
+      </ButtonPrimitive>
+      <Tooltip className={tooltipClassName}>{tooltip}</Tooltip>
+    </TooltipTrigger>
   )
 }
 
@@ -103,4 +98,4 @@ function Tooltip({
   )
 }
 
-export { Tooltip, TooltipTrigger }
+export { Tooltip, TooltipText, TooltipTrigger }

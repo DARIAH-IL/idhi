@@ -131,18 +131,18 @@ export function EntityResultsTable({
         ) : (
           <Table
             aria-label={t('board.results_label')}
-            className="table-fixed"
+            className="min-w-2xl table-fixed"
             containerRef={tableContainerRef}
             containerClassName="h-full overflow-y-auto"
             sortDescriptor={sortDescriptor}
             onSortChange={onSortChange}
           >
             <TableHeader>
-              <TableHead
-                id="image"
-                aria-label={getEntityFieldLabelText('Person', 'image')}
-                className="w-14"
-              />
+              <TableHead id="image" className="w-14">
+                <span className="sr-only">
+                  {getEntityFieldLabelText('Person', 'image')}
+                </span>
+              </TableHead>
               <TableHead
                 id="name.value"
                 isRowHeader
@@ -242,7 +242,7 @@ export function EntityResultsTable({
                         </div>
                       </TableCell>
                       <TableCell className="text-muted-foreground">
-                        <TimeAgo date={entity.audit?.modifiedAt} />
+                        <TimeAgo date={entity.audit?.modifiedAt} isStatic />
                       </TableCell>
                     </TableRow>
                   )

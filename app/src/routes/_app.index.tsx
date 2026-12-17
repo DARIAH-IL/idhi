@@ -303,15 +303,24 @@ function EntrySection({
         )}
       </div>
       {isLoading ? (
-        <p role="status" className="text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="rounded-lg bg-card p-3 text-sm text-muted-foreground"
+        >
           {t('common.loading')}
         </p>
       ) : isError ? (
-        <p role="alert" className="text-sm text-destructive">
+        <p
+          role="alert"
+          className="rounded-lg bg-card p-3 text-sm text-destructive"
+        >
           {t('common.error')}
         </p>
       ) : entries.length === 0 ? (
-        <p role="status" className="text-sm text-muted-foreground">
+        <p
+          role="status"
+          className="rounded-lg bg-card p-3 text-sm text-muted-foreground"
+        >
           {t('common.no_results')}
         </p>
       ) : (

@@ -118,6 +118,7 @@ export function LangStringField({
   const { t } = useTranslation()
   const field = useFieldContext<LocalizedValue[] | null | undefined>()
   const items = field.state.value ?? []
+  const fieldError = firstError(field.state.meta.errors)
   const rowClass = useFieldRowClass()
   const labelId = useId()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -205,14 +206,14 @@ export function LangStringField({
           </span>
         )}
       </Label>
-      <FieldError error={firstError(field.state.meta.errors)} />
+      <FieldError id={`${labelId}-error`} error={fieldError} />
       {items.map((item, index) => (
         <div
           key={index}
           className="flex gap-2 items-start"
           {...getRowProps(index)}
         >
-          <DragHandle {...getHandleProps(index)} className="mt-1.5" />
+          <DragHandle {...getHandleProps(index)} className="mt-0.5" />
           <LanguageCombobox
             value={item.language}
             onChange={(language) => updateItem(index, { language })}
@@ -224,6 +225,8 @@ export function LangStringField({
           {multiline ? (
             <Textarea
               aria-labelledby={labelId}
+              aria-invalid={Boolean(fieldError)}
+              aria-describedby={fieldError ? `${labelId}-error` : undefined}
               aria-required={required || undefined}
               dir={isRtlLanguageCode(item.language) ? 'rtl' : 'ltr'}
               value={item.value}
@@ -237,6 +240,8 @@ export function LangStringField({
           ) : (
             <Input
               aria-labelledby={labelId}
+              aria-invalid={Boolean(fieldError)}
+              aria-describedby={fieldError ? `${labelId}-error` : undefined}
               aria-required={required || undefined}
               dir={isRtlLanguageCode(item.language) ? 'rtl' : 'ltr'}
               value={item.value}
@@ -266,6 +271,8 @@ export function LangStringField({
         variant="outline"
         size="sm"
         data-add-button
+        data-focus-invalid={fieldError && items.length === 0 ? '' : undefined}
+        aria-describedby={fieldError ? `${labelId}-error` : undefined}
         onPress={() =>
           field.pushValue({ language: nextUnusedLanguage(), value: '' })
         }

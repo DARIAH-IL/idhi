@@ -6,7 +6,7 @@ import englishStrings from 'react-timeago/language-strings/en'
 import hebrewStrings from 'react-timeago/language-strings/he'
 import type { UiLanguage } from '@/api/models'
 import { useUIStore } from '@/stores/ui'
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip'
+import { TooltipText } from '@/components/ui/tooltip'
 
 const capitalized =
   (formatter: Formatter): Formatter =>
@@ -37,16 +37,20 @@ export function TimeAgoReverse({ date }: TimeAgoProps) {
   const label = new Date(date).toLocaleDateString(language)
 
   return (
-    <TooltipTrigger>
-      <span>{label}</span>
-      <Tooltip>
+    <TooltipText
+      tooltip={
         <ReactTimeAgo date={date} formatter={formatters[language]} title="" />
-      </Tooltip>
-    </TooltipTrigger>
+      }
+    >
+      {label}
+    </TooltipText>
   )
 }
 
-export function TimeAgo({ date }: TimeAgoProps) {
+export function TimeAgo({
+  date,
+  isStatic = false,
+}: TimeAgoProps & { isStatic?: boolean }) {
   const language = useUIStore((state) => state.language)
 
   if (!date) {
@@ -56,12 +60,24 @@ export function TimeAgo({ date }: TimeAgoProps) {
   const d = new Date(date)
   const label = `${d.toLocaleDateString()} ${d.toLocaleTimeString(language, { hour: '2-digit', minute: '2-digit' })}`
 
-  return (
-    <TooltipTrigger>
-      <span aria-label={label}>
-        <ReactTimeAgo date={date} formatter={formatters[language]} title="" />
+  if (isStatic) {
+    return (
+      <span className="relative">
+        <span aria-hidden="true">
+          <ReactTimeAgo
+            date={date}
+            formatter={formatters[language]}
+            title={label}
+          />
+        </span>
+        <span className="sr-only">{label}</span>
       </span>
-      <Tooltip>{label}</Tooltip>
-    </TooltipTrigger>
+    )
+  }
+
+  return (
+    <TooltipText tooltip={label}>
+      <ReactTimeAgo date={date} formatter={formatters[language]} title="" />
+    </TooltipText>
   )
 }

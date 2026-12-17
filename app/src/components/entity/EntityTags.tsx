@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { Badge } from '@/components/ui/badge'
+import { NewTabNotice } from '@/components/NewTabNotice'
 
 export function EntityTags({
   tags,
@@ -19,7 +20,7 @@ export function EntityTags({
         <Badge
           key={tag}
           variant="secondary"
-          className="relative bg-accent-foreground/10 border-accent-foreground/15 hover:bg-accent-foreground/20"
+          className="relative h-6 bg-accent-foreground/10 border-accent-foreground/15 hover:bg-accent-foreground/20"
           render={(props) => (
             <Link
               {...props}
@@ -31,6 +32,7 @@ export function EntityTags({
               onClick={(event) => event.stopPropagation()}
             >
               {tag}
+              <NewTabNotice />
             </Link>
           )}
         />

@@ -47,7 +47,7 @@ function RelationshipHeading({
         <span role="status" className="text-muted-foreground">
           <HugeiconsIcon
             icon={Loading03Icon}
-            className="size-4 animate-spin"
+            className="size-4 animate-spin motion-reduce:animate-none"
             aria-hidden
           />
           <span className="sr-only">{t('common.loading')}</span>
@@ -73,10 +73,10 @@ function IncomingRelationshipLoading({
               aria-hidden
               className="flex items-center gap-3 rounded-md bg-muted/25 p-2.5"
             >
-              <div className="size-10 shrink-0 animate-pulse rounded-md bg-muted" />
+              <div className="size-10 shrink-0 animate-pulse motion-reduce:animate-none rounded-md bg-muted" />
               <div className="flex-1 space-y-2">
-                <div className="h-3 w-2/5 animate-pulse rounded bg-muted" />
-                <div className="h-2.5 w-3/5 animate-pulse rounded bg-muted" />
+                <div className="h-3 w-2/5 animate-pulse motion-reduce:animate-none rounded bg-muted" />
+                <div className="h-2.5 w-3/5 animate-pulse motion-reduce:animate-none rounded bg-muted" />
               </div>
             </div>
           ))}

@@ -1,22 +1,41 @@
 import { Fragment } from 'react'
+import { Link } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { UiLanguage } from '@/api/models'
-import { CONTACT_EMAIL, LEGAL_LAST_UPDATED } from '@/lib/legal'
+import { LEGAL_LAST_UPDATED } from '@/lib/legal'
 import type { LegalSection } from '@/lib/legal'
 import { useUIStore } from '@/stores/ui'
 
-function renderWithEmailLink(text: string) {
-  const parts = text.split(CONTACT_EMAIL)
-  return parts.map((part, index) => (
-    <Fragment key={index}>
-      {part}
-      {index < parts.length - 1 && (
-        <a className="app-link" href={`mailto:${CONTACT_EMAIL}`}>
-          {CONTACT_EMAIL}
-        </a>
-      )}
-    </Fragment>
-  ))
+const INLINE_LINK_PATTERN =
+  /(\[[^\]]+\]\(\/privacy-policy[^)]*\)|[\w.-]+@[\w.-]*\w)/
+const PRIVACY_POLICY_LINK_PATTERN = /^\[(.+)\]\(\/privacy-policy#?(.*)\)$/
+
+function renderWithLinks(text: string) {
+  return text.split(INLINE_LINK_PATTERN).map((part, index) => {
+    if (index % 2 === 0) {
+      return <Fragment key={index}>{part}</Fragment>
+    }
+
+    const policyLink = PRIVACY_POLICY_LINK_PATTERN.exec(part)
+    if (policyLink) {
+      return (
+        <Link
+          key={index}
+          className="app-link"
+          to="/privacy-policy"
+          hash={policyLink[2] || undefined}
+        >
+          {policyLink[1]}
+        </Link>
+      )
+    }
+
+    return (
+      <a key={index} className="app-link" href={`mailto:${part}`}>
+        {part}
+      </a>
+    )
+  })
 }
 
 export function LegalDocument({
@@ -41,34 +60,40 @@ export function LegalDocument({
         <p className="text-sm text-muted-foreground">
           Last updated: {LEGAL_LAST_UPDATED}
         </p>
-        {sections.map((section, sectionIndex) => (
-          <section
-            key={section.heading}
-            aria-labelledby={`legal-section-${sectionIndex}`}
-          >
-            <h2
-              id={`legal-section-${sectionIndex}`}
-              className="text-xl font-semibold"
+        {sections.map((section, sectionIndex) => {
+          const headingId = section.id ?? `legal-section-${sectionIndex}`
+          return (
+            <section
+              key={sectionIndex}
+              aria-labelledby={section.heading ? headingId : undefined}
             >
-              {section.heading}
-            </h2>
-            {section.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="mt-3 leading-7 text-muted-foreground"
-              >
-                {renderWithEmailLink(paragraph)}
-              </p>
-            ))}
-            {section.items && (
-              <ul className="mt-3 list-disc space-y-2 ps-6 leading-7 text-muted-foreground">
-                {section.items.map((item) => (
-                  <li key={item}>{renderWithEmailLink(item)}</li>
-                ))}
-              </ul>
-            )}
-          </section>
-        ))}
+              {section.heading && (
+                <h2 id={headingId} className="text-xl font-semibold">
+                  {section.heading}
+                </h2>
+              )}
+              {section.blocks.map((block, blockIndex) =>
+                typeof block === 'string' ? (
+                  <p
+                    key={blockIndex}
+                    className="mt-3 leading-7 text-muted-foreground"
+                  >
+                    {renderWithLinks(block)}
+                  </p>
+                ) : (
+                  <ul
+                    key={blockIndex}
+                    className="mt-3 list-disc space-y-2 ps-6 leading-7 text-muted-foreground"
+                  >
+                    {block.map((item) => (
+                      <li key={item}>{renderWithLinks(item)}</li>
+                    ))}
+                  </ul>
+                ),
+              )}
+            </section>
+          )
+        })}
       </div>
     </div>
   )

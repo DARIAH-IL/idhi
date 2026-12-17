@@ -18,8 +18,9 @@ export function DatePickerField({ label }: { label: React.ReactNode }) {
             onBlur={field.handleBlur}
             aria-labelledby={labelId}
             aria-invalid={Boolean(error)}
+            aria-describedby={error ? `${labelId}-error` : undefined}
           />
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

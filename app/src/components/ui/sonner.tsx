@@ -14,11 +14,19 @@ const toasterStyle: React.CSSProperties & {
   '--normal-text': string
   '--normal-border': string
   '--border-radius': string
+  '--success-text': string
+  '--info-text': string
+  '--warning-text': string
+  '--error-text': string
 } = {
   '--normal-bg': 'var(--popover)',
   '--normal-text': 'var(--popover-foreground)',
   '--normal-border': 'var(--border)',
   '--border-radius': 'var(--radius)',
+  '--success-text': 'hsl(140, 100%, 20%)',
+  '--info-text': 'hsl(210, 92%, 32%)',
+  '--warning-text': 'hsl(31, 92%, 27%)',
+  '--error-text': 'var(--destructive)',
 }
 
 const Toaster = ({ ...props }: ToasterProps) => {

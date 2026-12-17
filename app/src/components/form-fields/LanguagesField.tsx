@@ -59,6 +59,7 @@ export function LanguagesField({ label }: Props) {
         <>
           <Combobox
             aria-labelledby={labelId}
+            aria-describedby={error ? `${labelId}-error` : undefined}
             selectionMode="multiple"
             defaultItems={items}
             defaultFilter={languageFilter}
@@ -92,7 +93,7 @@ export function LanguagesField({ label }: Props) {
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

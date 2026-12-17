@@ -14,9 +14,27 @@ When a needed primitive doesn't exist yet (e.g. a drawer/sheet), do not just run
 
 ## Accessibility (WCAG 2.1/2.2 AA)
 
-The app went through a full WCAG audit and remediation (see `app/A11Y_PLAN.md` for the
-tracked items and their status). All new code must preserve these conventions — do not
-regress them:
+The site must meet Israeli Standard SI 5568 part 1 (2023) at level AA. That is WCAG 2.0 AA with
+national changes, including section headings (2.4.10) required at AA. The app also targets WCAG
+2.1/2.2 AA.
+
+After any UI change, run `pnpm build` and then `pnpm check-a11y` in `app/` (with the permission
+required for package-manager commands). It runs axe on the built app in all three languages, with
+a mocked API, and also catches sideways scrolling. CI runs it on pull requests and before each
+deployment, and a failure blocks the deployment. Add every new page type or major state to the
+scenarios in `app/scripts/check-a11y.ts`. Fix the cause of a failure; do not disable rules or
+drop scenarios.
+
+Axe cannot judge everything. For new interactive UI, also go through it by keyboard only, at
+400% zoom, on a phone-sized screen, and in Hebrew or Arabic. Ask the user to test significant new
+flows with a screen reader, and do not report that as done unless someone did it.
+
+The accessibility declaration in `app/src/lib/legal.ts` is a legal text. If a change makes a
+statement in it untrue, tell the user; do not reword it on your own. Recorded video or audio
+needs captions or a text alternative, and PDFs or other documents offered for download must be
+accessible too.
+
+Conventions for all code:
 
 - **Names**: every interactive element needs an accessible name. Icon-only buttons get
   `aria-label` (translated); decorative icons get `aria-hidden="true"`. When the same control
@@ -28,7 +46,16 @@ regress them:
 - **Forms**: use `FieldRow`'s render-prop form so the control gets `aria-labelledby={labelId}`;
   wire errors with `aria-invalid` + `aria-describedby` pointing at a `FieldError` with an `id`.
   Pass `required` so `FieldRow` renders the visual marker. Never label an input by placeholder
-  alone.
+  alone. `FormScaffold` moves focus to the first invalid field, which it finds by `aria-invalid`
+  or `data-focus-invalid`; every new field type must set one of them.
+- **Contrast**: text needs 4.5:1; field borders, icons and focus rings need 3:1. Use the tokens in
+  `app/src/styles.css`; do not lighten `--muted-foreground`, `--destructive` or `--input`, or fade
+  text with opacity.
+- **Target size**: buttons, links and chips are at least 24 by 24 px, or have enough space around
+  them. Links inside a sentence are exempt.
+- **Reordering**: use `DragHandle` with `useReorderableList`, so every drag also works with the
+  arrow keys and the handle announces its position.
+- **Headings**: one `h1` per page, and a heading for each section, without skipping levels.
 - **Focus**: never unmount the focused element without moving focus — for list-item removal
   use `focusAfterRemove` (`app/src/components/form-fields/removeFocus.ts`): mark the list
   container with `ref` + `data-remove-scope=""` and the buttons with
@@ -36,20 +63,24 @@ regress them:
   `data-remove-scope` ancestor is that container, so nested lists stay independent), and call
   it after the removal promise resolves
   (`void Promise.resolve(field.removeValue(i)).then(() => focusAfterRemove(...))`). Never add `outline-none`/`outline-hidden`
-  without a visible `focus-visible`/`data-focus-visible` replacement. Focus-ring strength
-  (`--ring` token, `ring-ring/70`) was tuned to meet 3:1 non-text contrast — do not lighten it.
-- **Tooltips**: RAC `Button` triggers work inside `TooltipTrigger` as-is; any non-RAC
-  interactive trigger (e.g. TanStack `Link`, a clickable `Card`) must be wrapped in RAC
-  `<Focusable>` or its tooltip silently stops working. Never put essential info in a
-  hover-only tooltip.
+  without a visible `focus-visible`/`data-focus-visible` replacement. Do not lighten the focus ring
+  (`--ring` token, `ring-ring/70`).
+- **Tooltips**: RAC `Button` triggers work inside `TooltipTrigger` as-is; a TanStack `Link`
+  trigger must be wrapped in RAC `<Focusable>` or its tooltip silently stops working. For plain
+  text use `TooltipText`, which renders a real button that opens the tooltip; never put it
+  inside another interactive element. Never add `role="button"` to text or to a `Card` that
+  contains links, and never put essential info in a hover-only tooltip.
+- **Links that open a new tab** include `<NewTabNotice />`.
+- **Short screens and zoom**: the `short:` variant (viewport height up to 35rem) lets the whole
+  page scroll. New sticky or fixed-height areas need a `short:` fallback.
 - **Dialogs/drawers/popovers**: every `Dialog` needs a `DialogTitle`; `DialogDescription` is
   auto-wired to `aria-describedby` — use it for consequence text (especially destructive
   confirms). Drawers need a `DrawerTitle` (sr-only is fine). `ui/popover` renders a RAC
   `Dialog` inside for focus containment — don't bypass it.
 - **RTL/lang**: LTR-only values (ids, emails, URLs, code) rendered inside localized text get
   `dir="ltr"`. Values in a language other than the UI language get a `lang` attribute.
-  `lang`/`dir`/`document.title` are managed once in `src/routes/__root.tsx` — the app keeps a
-  single localized title; do not add per-route titles.
+  `lang`/`dir` are managed once in `src/routes/__root.tsx`. Page titles are managed in
+  `src/hooks/useSeoMetadata.ts`; give every new route its own title there.
 - **State, not remount**: don't force-remount panels with `key={JSON.stringify(...)}` to sync
   props to state — it destroys keyboard focus. Sync state to props instead (see
   `useDraftFacetFilters`).

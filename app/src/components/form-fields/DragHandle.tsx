@@ -6,20 +6,30 @@ import { cn } from '@/lib/utils'
 
 export function DragHandle({
   className,
+  position,
+  total,
   ...props
-}: ButtonHTMLAttributes<HTMLButtonElement>) {
+}: ButtonHTMLAttributes<HTMLButtonElement> & {
+  position: number
+  total: number
+}) {
   const { t } = useTranslation()
   return (
     <button
       type="button"
-      aria-label={t('common.reorder')}
+      aria-label={t('common.reorder', { position, total })}
       className={cn(
-        'shrink-0 cursor-grab text-muted-foreground hover:text-foreground active:cursor-grabbing',
+        'flex size-6 shrink-0 cursor-grab items-center justify-center text-muted-foreground hover:text-foreground active:cursor-grabbing',
         className,
       )}
       {...props}
     >
-      <HugeiconsIcon icon={DragDropVerticalIcon} size={16} strokeWidth={1.8} />
+      <HugeiconsIcon
+        icon={DragDropVerticalIcon}
+        size={16}
+        strokeWidth={1.8}
+        aria-hidden="true"
+      />
     </button>
   )
 }

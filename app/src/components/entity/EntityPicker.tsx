@@ -41,6 +41,8 @@ interface Props {
   placeholder?: string
   invalid?: boolean
   required?: boolean
+  labelledBy: string
+  describedBy?: string
 }
 
 export function EntityPicker({
@@ -50,6 +52,8 @@ export function EntityPicker({
   placeholder,
   invalid,
   required,
+  labelledBy,
+  describedBy,
 }: Props) {
   const { t } = useTranslation()
   const searchPlaceholder = placeholder ?? t('common.search_placeholder')
@@ -109,7 +113,8 @@ export function EntityPicker({
     <div className="flex flex-col gap-2">
       {value && <EntityReferenceCard entityId={value} titleLinkOnly />}
       <Combobox
-        aria-label={searchPlaceholder}
+        aria-labelledby={labelledBy}
+        aria-describedby={describedBy}
         aria-busy={isFetching}
         menuTrigger="focus"
         allowsEmptyCollection

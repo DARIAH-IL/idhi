@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app.index'
+import { Route as AppAccessibilityRouteImport } from './routes/_app/accessibility'
 import { Route as AppAdminRouteImport } from './routes/_app/admin'
 import { Route as AppPrivacyPolicyRouteImport } from './routes/_app/privacy-policy'
 import { Route as AppTermsOfUseRouteImport } from './routes/_app/terms-of-use'
@@ -29,6 +30,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAccessibilityRoute = AppAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAdminRoute = AppAdminRouteImport.update({
@@ -85,6 +91,7 @@ const AppEntitiesEntityIdEditRoute = AppEntitiesEntityIdEditRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/accessibility': typeof AppAccessibilityRoute
   '/admin': typeof AppAdminRoute
   '/privacy-policy': typeof AppPrivacyPolicyRoute
   '/terms-of-use': typeof AppTermsOfUseRoute
@@ -97,6 +104,7 @@ export interface FileRoutesByFullPath {
   '/entities/$entityId/': typeof AppEntitiesEntityIdIndexRoute
 }
 export interface FileRoutesByTo {
+  '/accessibility': typeof AppAccessibilityRoute
   '/admin': typeof AppAdminRoute
   '/privacy-policy': typeof AppPrivacyPolicyRoute
   '/terms-of-use': typeof AppTermsOfUseRoute
@@ -112,6 +120,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
+  '/_app/accessibility': typeof AppAccessibilityRoute
   '/_app/admin': typeof AppAdminRoute
   '/_app/privacy-policy': typeof AppPrivacyPolicyRoute
   '/_app/terms-of-use': typeof AppTermsOfUseRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accessibility'
     | '/admin'
     | '/privacy-policy'
     | '/terms-of-use'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/entities/$entityId/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/accessibility'
     | '/admin'
     | '/privacy-policy'
     | '/terms-of-use'
@@ -154,6 +165,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/_app'
+    | '/_app/accessibility'
     | '/_app/admin'
     | '/_app/privacy-policy'
     | '/_app/terms-of-use'
@@ -186,6 +198,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/accessibility': {
+      id: '/_app/accessibility'
+      path: '/accessibility'
+      fullPath: '/accessibility'
+      preLoaderRoute: typeof AppAccessibilityRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/admin': {
@@ -262,6 +281,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AppRouteChildren {
+  AppAccessibilityRoute: typeof AppAccessibilityRoute
   AppAdminRoute: typeof AppAdminRoute
   AppPrivacyPolicyRoute: typeof AppPrivacyPolicyRoute
   AppTermsOfUseRoute: typeof AppTermsOfUseRoute
@@ -275,6 +295,7 @@ interface AppRouteChildren {
 }
 
 const AppRouteChildren: AppRouteChildren = {
+  AppAccessibilityRoute: AppAccessibilityRoute,
   AppAdminRoute: AppAdminRoute,
   AppPrivacyPolicyRoute: AppPrivacyPolicyRoute,
   AppTermsOfUseRoute: AppTermsOfUseRoute,

@@ -19,6 +19,7 @@ interface DatePickerProps {
   'aria-label'?: string
   'aria-labelledby'?: string
   'aria-invalid'?: boolean
+  'aria-describedby'?: string
   className?: string
 }
 
@@ -41,6 +42,7 @@ function DatePicker({
   'aria-label': ariaLabel,
   'aria-labelledby': ariaLabelledBy,
   'aria-invalid': ariaInvalid,
+  'aria-describedby': ariaDescribedBy,
   className,
 }: DatePickerProps) {
   const { t } = useTranslation()
@@ -95,8 +97,12 @@ function DatePicker({
           aria-labelledby={
             ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined
           }
-          aria-invalid={ariaInvalid}
-          className="min-w-36 justify-start font-normal"
+          aria-describedby={ariaDescribedBy}
+          data-focus-invalid={ariaInvalid ? '' : undefined}
+          className={cn(
+            'min-w-36 justify-start font-normal',
+            ariaInvalid && 'border-destructive',
+          )}
         >
           <span id={valueId}>
             {date

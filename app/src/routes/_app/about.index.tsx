@@ -7,6 +7,7 @@ import {
   OpenSourceIcon,
 } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/react'
+import { NewTabNotice } from '@/components/NewTabNotice'
 import { CONTACT_EMAIL } from '@/lib/legal'
 
 const technicalResources = [
@@ -156,9 +157,10 @@ function AboutPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="app-link"
+                  className="app-link relative"
                 >
                   {t(`about.technical.resources.${key}.title`)}
+                  <NewTabNotice />
                 </a>
               </h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">

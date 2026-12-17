@@ -1,7 +1,9 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import { TranslateIcon } from '@hugeicons/core-free-icons'
+import { useTranslation } from 'react-i18next'
 import { useUIStore } from '@/stores/ui'
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip'
+import { Button } from '@/components/ui/button'
+import { Popover, PopoverTrigger } from '@/components/ui/popover'
 import { isRtlLanguageCode } from '@/lib/languages'
 
 export interface LangStringItem {
@@ -35,6 +37,7 @@ export function langStringDir(language: string | undefined) {
 }
 
 export function LangStringValue({ items }: { items: LangStringItem[] }) {
+  const { t } = useTranslation()
   const language = useUIStore((state) => state.language)
 
   const best =
@@ -64,17 +67,23 @@ export function LangStringValue({ items }: { items: LangStringItem[] }) {
 
   return (
     <span
-      lang={best.language}
       dir={langStringDir(best.language)}
       className="flex flex-wrap items-center gap-1.5 text-start"
     >
-      <span>{bestValue}</span>
-      <TooltipTrigger>
-        <HugeiconsIcon
-          icon={TranslateIcon}
-          className="size-4 text-muted-foreground"
-        />
-        <Tooltip className="flex-col items-start gap-1">
+      <span lang={best.language}>{bestValue}</span>
+      <PopoverTrigger>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={t('common.other_languages')}
+        >
+          <HugeiconsIcon
+            icon={TranslateIcon}
+            className="size-4 text-muted-foreground"
+            aria-hidden="true"
+          />
+        </Button>
+        <Popover aria-label={t('common.other_languages')}>
           {others.map((item) => (
             <span
               key={item.language}
@@ -85,8 +94,8 @@ export function LangStringValue({ items }: { items: LangStringItem[] }) {
               {item.value}
             </span>
           ))}
-        </Tooltip>
-      </TooltipTrigger>
+        </Popover>
+      </PopoverTrigger>
     </span>
   )
 }

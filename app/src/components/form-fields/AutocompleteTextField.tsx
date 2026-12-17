@@ -74,6 +74,7 @@ export function AutocompleteTextField<T extends object>({
         <>
           <Combobox
             aria-labelledby={labelId}
+            aria-describedby={error ? `${labelId}-error` : undefined}
             aria-busy={autocomplete.loading}
             allowsCustomValue
             allowsEmptyCollection={autocomplete.items !== undefined}
@@ -117,7 +118,8 @@ export function AutocompleteTextField<T extends object>({
                       <HugeiconsIcon
                         icon={Loading03Icon}
                         strokeWidth={2}
-                        className="size-4 shrink-0 animate-spin"
+                        className="size-4 shrink-0 animate-spin motion-reduce:animate-none"
+                        aria-hidden="true"
                       />
                     )}
                     <span>
@@ -140,7 +142,7 @@ export function AutocompleteTextField<T extends object>({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

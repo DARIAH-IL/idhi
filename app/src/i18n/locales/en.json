@@ -44,8 +44,13 @@
     "legal_navigation": "Legal information",
     "privacy_policy": "Privacy policy",
     "terms_of_use": "Terms of use",
+    "accessibility_declaration": "Accessibility declaration",
     "remove": "Remove",
-    "reorder": "Drag to reorder",
+    "reorder": "Reorder item {{position}} of {{total}}: drag, or press the up and down arrow keys",
+    "opens_in_new_tab": "opens in a new tab",
+    "other_languages": "Show in other languages",
+    "page_not_found": "Page not found",
+    "page_not_found_description": "This page does not exist, or it may have moved.",
     "copy": "Copy",
     "copied": "Copied",
     "language_picker": "Change language",
@@ -243,6 +248,10 @@
     "terms": {
       "title": "Terms of use",
       "description": "The conditions for accessing, using and contributing to the Israeli Digital Humanities Index."
+    },
+    "accessibility": {
+      "title": "Accessibility declaration",
+      "description": "How the Israeli Digital Humanities Index addresses website accessibility, and how to contact the accessibility officer."
     },
     "english_only": "The text below is currently available in English only."
   },

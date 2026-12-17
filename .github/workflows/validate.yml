@@ -41,3 +41,9 @@ jobs:
             printf '%s\n' "${git_status}"
             exit 1
           fi
+
+      - name: Install the browser for the accessibility check
+        run: pnpm --filter @idhi/app exec playwright install --with-deps chromium
+
+      - name: Check accessibility
+        run: pnpm --filter @idhi/app check-a11y

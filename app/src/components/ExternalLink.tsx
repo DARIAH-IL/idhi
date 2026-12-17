@@ -1,3 +1,4 @@
+import { NewTabNotice } from '#/components/NewTabNotice.tsx'
 import { cn } from '#/lib/utils.ts'
 
 function safeHostname(href: string): string | undefined {
@@ -32,8 +33,7 @@ export function ExternalLink({
       target="_blank"
       rel="noopener noreferrer"
       dir={refText ? undefined : 'ltr'}
-      aria-label={preferFaviconOnly ? linkText : undefined}
-      className="app-link break-all"
+      className="app-link relative break-all"
     >
       {hostname && (
         <img
@@ -46,7 +46,10 @@ export function ExternalLink({
         />
       )}
 
-      {!preferFaviconOnly && <>{linkText}</>}
+      <span className={preferFaviconOnly ? 'sr-only' : undefined}>
+        {linkText}
+      </span>
+      <NewTabNotice />
     </a>
   )
 }

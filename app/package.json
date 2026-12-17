@@ -14,10 +14,11 @@
     "i18n-export": "node scripts/i18n-xlsx.mjs export",
     "i18n-import": "node scripts/i18n-xlsx.mjs import",
     "check-form-coverage": "node scripts/check-form-coverage.ts",
-    "build": "tsc && vite build && pnpm generate-sitemap",
+    "build": "pnpm generate-routes && tsc && vite build && pnpm generate-sitemap",
+    "check-a11y": "node scripts/check-a11y.ts",
     "lint": "eslint --fix --max-warnings 0 && i18next-cli lint",
     "format": "prettier --write .",
-    "validate": "orval && pnpm generate-terms && pnpm check-form-coverage && pnpm lint && pnpm format && pnpm build",
+    "validate": "orval && pnpm generate-routes && pnpm generate-terms && pnpm check-form-coverage && pnpm lint && pnpm format && pnpm build",
     "deploy": "VITE_SERVER_URL=https://api.idh-index.org pnpm build && pnpm wrangler pages deploy dist --branch main"
   },
   "dependencies": {
@@ -56,6 +57,7 @@
     "zustand": "^5.0.15"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tanstack/devtools-vite": "latest",
     "@tanstack/eslint-config": "latest",
     "@tanstack/router-cli": "^1.167.33",
@@ -68,6 +70,7 @@
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "i18next-cli": "^1.72.2",
     "orval": "8.37.0",
+    "playwright": "^1.66.0",
     "prettier": "^3.9.6",
     "sitemap": "^9.0.1",
     "typescript": "^6.0.3",

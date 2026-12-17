@@ -43,7 +43,9 @@ export function FormScaffold({
   const focusFirstInvalid = () => {
     window.setTimeout(() => {
       formRef.current
-        ?.querySelector<HTMLElement>('[aria-invalid="true"]')
+        ?.querySelector<HTMLElement>(
+          '[aria-invalid="true"], [data-focus-invalid]',
+        )
         ?.focus()
     }, 50)
   }
@@ -70,7 +72,7 @@ export function FormScaffold({
       }}
       className="flex flex-col gap-4"
     >
-      <div className="sticky top-0 z-10 -mx-6 bg-background before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-background before:content-['']">
+      <div className="sticky top-0 z-10 -mx-6 bg-background short:static before:absolute before:inset-x-0 before:bottom-full before:h-6 before:bg-background before:content-['']">
         <div className="flex items-center justify-between gap-4 px-6 py-2">
           {title}
           <div className="flex shrink-0 gap-2">

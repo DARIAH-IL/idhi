@@ -36,3 +36,7 @@ pnpm dev:app
 ```
 
 Web app is available at <http://localhost:3000>; the API is available at <http://localhost:8787>.
+
+## Licence
+
+The source code is released under [CC0 1.0](LICENSE). The content of the site is covered by its [Terms of Use](https://idh-index.org/terms-of-use).

@@ -2,7 +2,6 @@ import { Checkbox } from 'react-aria-components'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Tick02Icon } from '@hugeicons/core-free-icons'
 import { EntityImage } from '#/components/entity/EntityImage.tsx'
-import { Tooltip, TooltipTrigger } from '#/components/ui/tooltip.tsx'
 import type { ENTITY_TYPES } from '#/lib/entity.ts'
 
 interface FacetCheckboxProps {
@@ -39,7 +38,7 @@ export function FacetCheckbox({
             className={`flex size-4 shrink-0 items-center justify-center rounded border transition-colors ${
               selected
                 ? 'border-primary bg-primary text-primary-foreground'
-                : 'bg-background'
+                : 'border-input bg-background'
             }`}
           >
             {selected && (
@@ -64,11 +63,8 @@ export function FacetCheckbox({
               entityId={entityId}
             />
           )}
-          <span className="min-w-0 flex-1 truncate text-start text-xs">
-            <TooltipTrigger>
-              <span>{label}</span>
-              <Tooltip>{label}</Tooltip>
-            </TooltipTrigger>
+          <span className="min-w-0 flex-1 text-start text-xs wrap-anywhere">
+            {label}
           </span>
         </>
       )}

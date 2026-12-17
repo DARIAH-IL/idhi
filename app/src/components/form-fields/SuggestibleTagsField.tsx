@@ -128,6 +128,7 @@ export function SuggestibleTagsField({
         <>
           <Combobox
             aria-labelledby={labelId}
+            aria-describedby={error ? `${labelId}-error` : undefined}
             selectionMode="multiple"
             items={items}
             inputValue={query}
@@ -172,7 +173,7 @@ export function SuggestibleTagsField({
               </ComboboxList>
             </ComboboxContent>
           </Combobox>
-          <FieldError error={error} />
+          <FieldError id={`${labelId}-error`} error={error} />
         </>
       )}
     </FieldRow>

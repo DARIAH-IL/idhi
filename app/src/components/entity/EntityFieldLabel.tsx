@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { termUris } from '@/api/termUris/termUris'
-import { Tooltip, TooltipTrigger } from '@/components/ui/tooltip'
+import { TooltipText } from '@/components/ui/tooltip'
 
 const uris: Record<string, Record<string, string> | undefined> = termUris
 
@@ -32,14 +32,18 @@ export function EntityFieldLabel({
   }
 
   return (
-    <TooltipTrigger>
-      <span>{label}</span>
-      <Tooltip className="flex-col items-start gap-0.5">
-        {meta?.description && <span>{meta.description}</span>}
-        {term && (
-          <span className="font-mono text-[0.625rem] opacity-70">{term}</span>
-        )}
-      </Tooltip>
-    </TooltipTrigger>
+    <TooltipText
+      tooltipClassName="flex-col items-start gap-0.5"
+      tooltip={
+        <>
+          {meta?.description && <span>{meta.description}</span>}
+          {term && (
+            <span className="font-mono text-[0.625rem] opacity-70">{term}</span>
+          )}
+        </>
+      }
+    >
+      {label}
+    </TooltipText>
   )
 }

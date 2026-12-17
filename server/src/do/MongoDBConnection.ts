@@ -7,6 +7,7 @@ import {
   functionToStringIntegration,
   linkedErrorsIntegration,
 } from '@sentry/cloudflare'
+import { redactEmails } from '../utils/redactEmails'
 import { connectToDatabase } from '../db/connection'
 import { app } from '../app'
 import type { Bindings } from '../bindings'
@@ -51,6 +52,7 @@ export const MongoDBConnection = instrumentDurableObjectWithSentry(
     dsn: env.SENTRY_DSN,
     enabled: env.SENTRY_DISABLED !== 'true',
     tracesSampleRate: 0,
+    beforeSend: redactEmails,
     skipOpenTelemetrySetup: true,
     defaultIntegrations: [
       dedupeIntegration(),
