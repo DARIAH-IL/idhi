@@ -34,7 +34,7 @@ const LICENSE_CODES = {
   CC0_1_0: 'CC0-1.0',
   MIT: 'MIT',
   APACHE_2_0: 'Apache-2.0',
-  GPL_3_0: 'GPL-3.0-only',
+  GPL_3_0: 'GPL-3.0-or-later',
 } as const
 
 const MODE_OF_USE_CODES: Record<string, string | undefined> = {
